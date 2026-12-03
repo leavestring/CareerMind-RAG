@@ -1,0 +1,221 @@
+{
+  "scope": "Development benchmarks on the historical corpus, separate from the 15-source public demo.",
+  "historical_sources": 46,
+  "historical_vectors": 1034,
+  "collection": "careermind_e5_small_0fc9d6c0949329288d8b",
+  "end_to_end": {
+    "modes": {
+      "naive": "Original query, E5/Qdrant top 5, general cited generation, no JD fallback.",
+      "dense_bge": "E5 top 20, E5+BGE score fusion, top 5, same generation as naive.",
+      "current": "Production evidence selection and answer workflow. Top 5 applies per query group."
+    },
+    "summary": {
+      "naive": {
+        "total": 16,
+        "passed": 3,
+        "answerable_total": 12,
+        "answerable_passed": 3,
+        "insufficient_total": 4,
+        "insufficient_passed": 0,
+        "expected_evidence_checks_passed": 17,
+        "expected_evidence_checks_total": 17,
+        "errors": 3,
+        "median_retrieval_seconds": 1.699,
+        "median_elapsed_seconds": 16.9825
+      },
+      "dense_bge": {
+        "total": 16,
+        "passed": 3,
+        "answerable_total": 12,
+        "answerable_passed": 3,
+        "insufficient_total": 4,
+        "insufficient_passed": 0,
+        "expected_evidence_checks_passed": 17,
+        "expected_evidence_checks_total": 17,
+        "errors": 3,
+        "median_retrieval_seconds": 7.189500000000001,
+        "median_elapsed_seconds": 22.145
+      },
+      "current": {
+        "total": 16,
+        "passed": 16,
+        "answerable_total": 12,
+        "answerable_passed": 12,
+        "insufficient_total": 4,
+        "insufficient_passed": 4,
+        "expected_evidence_checks_passed": 17,
+        "expected_evidence_checks_total": 17,
+        "errors": 0,
+        "median_retrieval_seconds": 5.2285,
+        "median_elapsed_seconds": 5.597
+      }
+    }
+  },
+  "ranking": {
+    "queries": 16,
+    "candidate_limit": 20,
+    "top_k": 5,
+    "dense_bge_fusion": {
+      "hit_at_k": 0.875,
+      "mrr_at_k": 0.752,
+      "mean_relevant_in_top_k": 1.062
+    },
+    "multichannel_modes": {
+      "dense": {
+        "hit_at_k": 0.875,
+        "mrr_at_k": 0.731,
+        "mean_relevant_in_top_k": 1.062
+      },
+      "rrf": {
+        "hit_at_k": 0.875,
+        "mrr_at_k": 0.724,
+        "mean_relevant_in_top_k": 1.062
+      },
+      "bge": {
+        "hit_at_k": 0.938,
+        "mrr_at_k": 0.693,
+        "mean_relevant_in_top_k": 1.062
+      },
+      "fusion": {
+        "hit_at_k": 0.875,
+        "mrr_at_k": 0.736,
+        "mean_relevant_in_top_k": 1.062
+      }
+    },
+    "median_dense_ms": 10.5,
+    "median_multichannel_ms": 256.6
+  },
+  "query_expansion": {
+    "method": "Toggle rule-based query expansion on the full retrieval benchmark. Keep BM25, original query E5, RRF and BGE identical.",
+    "all": {
+      "without_expansion": {
+        "queries": 16,
+        "hit_at_20": 15,
+        "hit_at_5": 15,
+        "mrr_at_5": 0.7573
+      },
+      "with_expansion": {
+        "queries": 16,
+        "hit_at_20": 15,
+        "hit_at_5": 14,
+        "mrr_at_5": 0.7365
+      }
+    },
+    "expansion_rule_triggered": {
+      "without_expansion": {
+        "queries": 10,
+        "hit_at_20": 9,
+        "hit_at_5": 9,
+        "mrr_at_5": 0.7533
+      },
+      "with_expansion": {
+        "queries": 10,
+        "hit_at_20": 9,
+        "hit_at_5": 8,
+        "mrr_at_5": 0.72
+      }
+    }
+  },
+  "query_routing": {
+    "method": "Compare unscoped original queries to the normal rules, using the same RRF and BGE. Disable expansion and parent context in both. Interleave grouped results into one deduplicated top five for comparison.",
+    "summary": {
+      "without_routing": {
+        "queries": 6,
+        "queries_with_all_rules_in_top_5": 6,
+        "rules_total": 8,
+        "rules_in_top_5": 8,
+        "rule_mrr_at_5": 0.7708
+      },
+      "with_routing": {
+        "queries": 6,
+        "queries_with_all_rules_in_top_5": 6,
+        "rules_total": 8,
+        "rules_in_top_5": 8,
+        "rule_mrr_at_5": 0.7917
+      }
+    }
+  },
+  "hard_filter": {
+    "method": "Paired retrospective ablation. Baseline keeps JD category and family scope, marks all structured JDs as pending verification, and disables explicit compatibility checks. Both modes use the same current ranking and extractive job answer path.",
+    "total": 3,
+    "answers_passed": {
+      "only_category_and_family": 0,
+      "with_hard_filter": 3
+    }
+  },
+  "parent_context": {
+    "method": "Paired comparison using exactly the same RRF and BGE retrieval results. Enable parent expansion only in the treatment. Reuse one answer when the evidence is identical.",
+    "all": {
+      "child_only": {
+        "question_count": 16,
+        "answers_passed": 16,
+        "citation_validation_passed": 16,
+        "expected_evidence_checks_passed": 17,
+        "expected_evidence_checks_total": 17,
+        "selected_passages": 25,
+        "expanded_passages": 0,
+        "total_evidence_chars": 10144,
+        "median_evidence_chars": 115.5
+      },
+      "with_parent": {
+        "question_count": 16,
+        "answers_passed": 16,
+        "citation_validation_passed": 16,
+        "expected_evidence_checks_passed": 17,
+        "expected_evidence_checks_total": 17,
+        "selected_passages": 25,
+        "expanded_passages": 8,
+        "total_evidence_chars": 14385,
+        "median_evidence_chars": 115.5
+      }
+    },
+    "parent_expansion_triggered": {
+      "child_only": {
+        "question_count": 1,
+        "answers_passed": 1,
+        "citation_validation_passed": 1,
+        "expected_evidence_checks_passed": 2,
+        "expected_evidence_checks_total": 2,
+        "selected_passages": 8,
+        "expanded_passages": 0,
+        "total_evidence_chars": 6876,
+        "median_evidence_chars": 6876
+      },
+      "with_parent": {
+        "question_count": 1,
+        "answers_passed": 1,
+        "citation_validation_passed": 1,
+        "expected_evidence_checks_passed": 2,
+        "expected_evidence_checks_total": 2,
+        "selected_passages": 8,
+        "expanded_passages": 8,
+        "total_evidence_chars": 11117,
+        "median_evidence_chars": 11117
+      }
+    }
+  },
+  "early_corpus_reranking": {
+    "queries": 12,
+    "top_k": 5,
+    "ranking_modes": {
+      "dense": {
+        "hit_at_k": 0.833,
+        "mrr_at_k": 0.683,
+        "mean_relevant_in_top_k": 1.083,
+        "hit_count": 10
+      },
+      "bge": {
+        "hit_at_k": 0.917,
+        "mrr_at_k": 0.59,
+        "mean_relevant_in_top_k": 1.083,
+        "hit_count": 11
+      },
+      "fusion": {
+        "hit_at_k": 0.917,
+        "mrr_at_k": 0.686,
+        "mean_relevant_in_top_k": 1.167,
+        "hit_count": 11
+      }
+    }
+  }
+}

@@ -1,0 +1,247 @@
+[
+  {
+    "id": "missing_outside_domain",
+    "question": "海王星有几颗卫星？",
+    "expect_insufficient": true
+  },
+  {
+    "id": "cross_accounting_three_days",
+    "question": "我学会计，在杭州，每周能到岗三天，运营和财务实习都能看。",
+    "checks": [
+      {
+        "name": "财务三天匹配且保留暑期和持续时长",
+        "path": "raw/招聘JD/ezviz-finance.md",
+        "answer": [
+          "符合已筛条件",
+          "会计学.*优先",
+          "每周可实习3天",
+          "暑期要求每周五天",
+          "3个月"
+        ],
+        "evidence": [
+          "暑期要求每周五天"
+        ],
+        "exclude": "海康机器人"
+      },
+      {
+        "name": "运营到岗信息缺失",
+        "path": "raw/招聘JD/hik-business-operations.md",
+        "answer": [
+          "业务运营",
+          "待核实",
+          "到岗天数未注明"
+        ],
+        "evidence": [
+          "每周到岗天数未注明"
+        ],
+        "exclude": "符合已筛条件"
+      }
+    ],
+    "snapshot_date": "2026-11-29",
+    "forbidden_paths": [
+      "raw/招聘JD/hik-operations-analysis.md"
+    ]
+  },
+  {
+    "id": "cross_market_sales",
+    "question": "杭州的市场和销售实习有什么分别？",
+    "checks": [
+      {
+        "name": "市场是洞察和产品策略",
+        "path": "raw/招聘JD/hik-overseas-marketing.md",
+        "answer": [
+          "市场、竞品",
+          "产品操盘"
+        ],
+        "evidence": [
+          "市场、竞品"
+        ],
+        "exclude": "促成成交"
+      },
+      {
+        "name": "销售是客户沟通和成交",
+        "path": "raw/招聘JD/ezviz-online-sales.md",
+        "answer": [
+          "客户沟通",
+          "促成成交",
+          "三班倒"
+        ],
+        "evidence": [
+          "促成成交"
+        ],
+        "exclude": "产品操盘"
+      }
+    ],
+    "snapshot_date": "2026-11-29"
+  },
+  {
+    "id": "cross_accounting_campus",
+    "question": "我是2026届本科会计学，在杭州找财务校招，核算会计需要什么专业和证书？",
+    "checks": [
+      {
+        "name": "学历年份专业与证书优先分别明确",
+        "path": "raw/招聘JD/hik-graduate-accounting.md",
+        "answer": [
+          "2026年",
+          "本科",
+          "财务管理、会计",
+          "财务类证书优先",
+          "未指定具体证书"
+        ],
+        "evidence": [
+          "2026年",
+          "财务类证书优先"
+        ],
+        "exclude": "CPA|证书必需"
+      }
+    ],
+    "snapshot_date": "2026-11-29"
+  },
+  {
+    "id": "cross_manufacturing_locations",
+    "question": "杭州和深圳的工艺制造实习，城市和每周到岗分别有什么要求？",
+    "checks": [
+      {
+        "name": "杭州结构设计四天",
+        "path": "raw/招聘JD/hik-mechanical-design.md",
+        "answer": [
+          "杭州",
+          "每周到岗不少于4天",
+          "不少于4个月"
+        ],
+        "evidence": [
+          "杭州",
+          "每周到岗不少于4天"
+        ],
+        "exclude": "五个工作日"
+      },
+      {
+        "name": "深圳工艺五天",
+        "path": "raw/招聘JD/valeo-process.md",
+        "answer": [
+          "深圳",
+          "每周五个工作日",
+          "至少三个月"
+        ],
+        "evidence": [
+          "深圳",
+          "每周五个工作日"
+        ],
+        "exclude": "4天"
+      }
+    ],
+    "snapshot_date": "2026-11-29"
+  },
+  {
+    "id": "cross_hr_days",
+    "question": "杭州人力实习，我每周能到岗5天，有什么岗位？",
+    "checks": [
+      {
+        "name": "人力到岗与职责",
+        "path": "raw/招聘JD/ezviz-hrbp.md",
+        "answer": [
+          "人才盘点",
+          "至少5天",
+          "6个月"
+        ],
+        "evidence": [
+          "人才盘点",
+          "至少5天"
+        ]
+      }
+    ],
+    "snapshot_date": "2026-11-29"
+  },
+  {
+    "id": "cross_supply_hours",
+    "question": "上海供应链实习，我每周能到岗三天，可以看采购岗吗？",
+    "checks": [
+      {
+        "name": "每周工时不换算到岗天数",
+        "path": "raw/招聘JD/apple-sourcing.md",
+        "answer": [
+          "上海",
+          "待核实",
+          "每周40小时",
+          "未注明每周到岗天数"
+        ],
+        "evidence": [
+          "每周40小时"
+        ],
+        "exclude": "符合已筛条件"
+      }
+    ],
+    "snapshot_date": "2026-11-29"
+  },
+  {
+    "id": "cross_summer_conflict",
+    "question": "我在杭州找暑期财务实习，我每周只能到岗3天。",
+    "checks": [],
+    "expect_insufficient": true
+  },
+  {
+    "id": "cross_graduation_conflict",
+    "question": "我2027届，想找杭州核算会计校招。",
+    "checks": [],
+    "expect_insufficient": true
+  },
+  {
+    "id": "cross_campus_process",
+    "question": "东方有线2026校招流程是什么？",
+    "checks": [
+      {
+        "name": "流程保留审批和体检",
+        "path": "raw/校招流程/dongfang-campus.md",
+        "answer": [
+          "投递",
+          "筛选",
+          "面试",
+          "体检"
+        ],
+        "evidence": [
+          "部门筛选",
+          "体检"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cross_resume_example",
+    "question": "上海大学的大学生求职简历样例中，教育背景怎么排？",
+    "checks": [
+      {
+        "name": "简历样例字段",
+        "path": "raw/简历样例/shu-resume.md",
+        "answer": [
+          "学校",
+          "专业",
+          "学历"
+        ],
+        "evidence": [
+          "年月",
+          "学校",
+          "专业",
+          "学历"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cross_interview_guide",
+    "question": "武汉商学院分享的工科学生面试经验里，自我介绍如何举例？",
+    "checks": [
+      {
+        "name": "用本人的经历佐证优点",
+        "path": "raw/面试经验/wbu-interview.md",
+        "answer": [
+          "优点",
+          "经历"
+        ],
+        "evidence": [
+          "优点",
+          "本人经历"
+        ]
+      }
+    ]
+  }
+]

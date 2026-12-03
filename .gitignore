@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+/models/
+/data/vector_store/
+/data/processed/
+/data/raw/网页导入/
+/.env
+/.env.*
+/项目过程记录.md

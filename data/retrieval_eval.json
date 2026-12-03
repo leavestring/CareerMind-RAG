@@ -1,0 +1,56 @@
+[
+  {
+    "query": "杭州海外市场实习生做哪些市场洞察和产品操盘？",
+    "evidence": [
+      {
+        "file": "hik-overseas-marketing.md",
+        "terms": [
+          "市场、竞品",
+          "产品操盘"
+        ]
+      }
+    ],
+    "split": "cross_role"
+  },
+  {
+    "query": "杭州应届核算会计要求哪个毕业年份和哪些专业？证书是优先条件吗？",
+    "evidence": [
+      {
+        "file": "hik-graduate-accounting.md",
+        "terms": [
+          "2026年",
+          "财务类证书优先"
+        ]
+      }
+    ],
+    "split": "cross_role"
+  },
+  {
+    "query": "深圳法雷奥工艺实习生每周到岗几天，实习多久？",
+    "evidence": [
+      {
+        "file": "valeo-process.md",
+        "terms": [
+          "深圳",
+          "每周五个工作日",
+          "至少三个月"
+        ]
+      }
+    ],
+    "split": "cross_role"
+  },
+  {
+    "query": "上海大学简历样例里教育背景如何写？",
+    "evidence": [
+      {
+        "file": "shu-resume.md",
+        "terms": [
+          "起止年月",
+          "专业",
+          "学历"
+        ]
+      }
+    ],
+    "split": "cross_role"
+  }
+]

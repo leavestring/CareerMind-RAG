@@ -1,0 +1,372 @@
+{
+  "collected_on": "2026-11-28",
+  "scope": "Public demo: 15 short, source-attributed career summaries for a local RAG index.",
+  "entries": [
+    {
+      "path": "raw/招聘JD/hik-business-operations.md",
+      "category": "招聘JD",
+      "title": "海康威视软件产品业务运营实习生",
+      "publisher": "海康威视",
+      "source_url": "https://talent.hikvision.com/home/socity/position?postId=EC50CB519E90CE2856AA9BB6B8F0206E",
+      "published_at": "2026-09-03",
+      "job": {
+        "family": "产品运营",
+        "cities": [
+          "杭州"
+        ],
+        "type": "实习"
+      },
+      "collected_on": "2026-11-29",
+      "status": "saved",
+      "kind": "source_summary",
+      "format": "md",
+      "posting_status": "availability_unverified",
+      "sha256": "82268d22abc6980af76c3b79e7eaae70833a0205b6e635f2042be30d3f60cbf1",
+      "bytes": 303
+    },
+    {
+      "path": "raw/招聘JD/hik-operations-analysis.md",
+      "category": "招聘JD",
+      "title": "海康机器人运营分析实习生",
+      "publisher": "海康机器人",
+      "source_url": "https://talent.hikvision.com/home/socity/position?postId=77B5D817FDB8F003542B645B7D04A2F1",
+      "published_at": "2026-04-20",
+      "job": {
+        "family": "产品运营",
+        "cities": [
+          "杭州"
+        ],
+        "type": "实习",
+        "years": [
+          2026,
+          2027
+        ],
+        "days": 5
+      },
+      "collected_on": "2026-11-29",
+      "status": "saved",
+      "kind": "source_summary",
+      "format": "md",
+      "posting_status": "availability_unverified",
+      "sha256": "96dff72f32a3e8b3c841f52aa38c0850f1c1903e513c57e89c7e4d5aaa5c1038",
+      "bytes": 238
+    },
+    {
+      "path": "raw/招聘JD/hik-overseas-marketing.md",
+      "category": "招聘JD",
+      "title": "海康威视海外市场实习生",
+      "publisher": "海康威视",
+      "source_url": "https://talent.hikvision.com/home/socity/position?postId=F517C299CC115ED1F3DC2B54D1CFA5CB",
+      "published_at": "2026-04-27",
+      "job": {
+        "family": "市场",
+        "cities": [
+          "杭州"
+        ],
+        "type": "实习",
+        "degrees": [
+          "本科",
+          "硕士",
+          "博士"
+        ]
+      },
+      "collected_on": "2026-11-29",
+      "status": "saved",
+      "kind": "source_summary",
+      "format": "md",
+      "posting_status": "availability_unverified",
+      "sha256": "6f4c4a6cb10fd53be1e68d86793eeebd14ac597c14f2fb56bdf012b4279296b8",
+      "bytes": 217
+    },
+    {
+      "path": "raw/招聘JD/ezviz-online-sales.md",
+      "category": "招聘JD",
+      "title": "萤石网络在线销售实习生",
+      "publisher": "萤石网络",
+      "source_url": "https://talent.hikvision.com/home/socity/position?postId=9108250B5EF1B9D47BC14ABE84301A52",
+      "published_at": "2026-09-04",
+      "job": {
+        "family": "销售",
+        "cities": [
+          "杭州"
+        ],
+        "type": "实习"
+      },
+      "collected_on": "2026-11-29",
+      "status": "saved",
+      "kind": "source_summary",
+      "format": "md",
+      "posting_status": "availability_unverified",
+      "sha256": "da1352856a5a7d9b775c8ca5be61579c081806bc5fba8ec3f0c3499b88076e11",
+      "bytes": 247
+    },
+    {
+      "path": "raw/招聘JD/ezviz-finance.md",
+      "category": "招聘JD",
+      "title": "萤石财务实习生",
+      "publisher": "萤石网络",
+      "source_url": "https://talent.hikvision.com/home/socity/position?postId=4A9321A8920EECB23C47F023E481FD6D",
+      "published_at": "2026-03-05",
+      "job": {
+        "family": "财务",
+        "cities": [
+          "杭州"
+        ],
+        "type": "实习",
+        "degrees": [
+          "本科",
+          "硕士",
+          "博士"
+        ],
+        "preferred_majors": [
+          "会计",
+          "财务管理"
+        ],
+        "days": 3,
+        "summer_days": 5,
+        "months": 3
+      },
+      "collected_on": "2026-11-29",
+      "status": "saved",
+      "kind": "source_summary",
+      "format": "md",
+      "posting_status": "availability_unverified",
+      "sha256": "ef7e8a3e70f7b3e102f37b8ee81e4c82260fc4375e3c6b8a497eeecd35341ab8",
+      "bytes": 285
+    },
+    {
+      "path": "raw/招聘JD/hik-graduate-accounting.md",
+      "category": "招聘JD",
+      "title": "海康微影核算会计（应届生通道）",
+      "publisher": "海康微影",
+      "source_url": "https://talent.hikvision.com/home/socity/position?postId=E2495F12E4AC244B0D20E63D30424A07",
+      "published_at": null,
+      "job": {
+        "family": "财务",
+        "cities": [
+          "杭州"
+        ],
+        "type": "校招",
+        "degrees": [
+          "本科",
+          "硕士",
+          "博士"
+        ],
+        "majors": [
+          "会计",
+          "财务管理"
+        ],
+        "years": [
+          2026
+        ],
+        "preferred_certificates": [
+          "财务类证书"
+        ]
+      },
+      "collected_on": "2026-11-29",
+      "status": "saved",
+      "kind": "source_summary",
+      "format": "md",
+      "posting_status": "availability_unverified",
+      "sha256": "ab92b476174e980fbc10b57a369839b953f254ab9b1f5f0f2c0df22aa35fa2bd",
+      "bytes": 266
+    },
+    {
+      "path": "raw/招聘JD/ezviz-hrbp.md",
+      "category": "招聘JD",
+      "title": "萤石网络 HRBP 实习生",
+      "publisher": "萤石网络",
+      "source_url": "https://talent.hikvision.com/home/socity/position?postId=F6EBDC35E844CF2A2C4D2FC6342E6D0F",
+      "published_at": "2026-04-28",
+      "job": {
+        "family": "人力",
+        "cities": [
+          "杭州"
+        ],
+        "type": "实习",
+        "degrees": [
+          "本科",
+          "硕士",
+          "博士"
+        ],
+        "preferred_majors": [
+          "人力资源管理",
+          "工商管理",
+          "设计",
+          "传媒"
+        ],
+        "days": 5,
+        "months": 6
+      },
+      "collected_on": "2026-11-29",
+      "status": "saved",
+      "kind": "source_summary",
+      "format": "md",
+      "posting_status": "availability_unverified",
+      "sha256": "2525edc5b8f4b30367e103199638fb038018d06ecd316d1eeeb591c4400789fe",
+      "bytes": 228
+    },
+    {
+      "path": "raw/招聘JD/apple-sourcing.md",
+      "category": "招聘JD",
+      "title": "Apple 全球采购与供应管理实习生",
+      "publisher": "Apple",
+      "source_url": "https://jobs.apple.com/en-us/details/200691894-3715/global-sourcing-and-supply-manager-intern?team=STDNT",
+      "published_at": "2026-11-10",
+      "job": {
+        "family": "供应链",
+        "cities": [
+          "上海"
+        ],
+        "type": "实习",
+        "degrees": [
+          "本科",
+          "硕士",
+          "博士"
+        ],
+        "weekly_hours": 40
+      },
+      "collected_on": "2026-11-29",
+      "status": "saved",
+      "kind": "source_summary",
+      "format": "md",
+      "posting_status": "availability_unverified",
+      "sha256": "994826bd9494c255d68b958386b8b74546dd27dfbf1b9b132f0cc3d0b904e39b",
+      "bytes": 261
+    },
+    {
+      "path": "raw/招聘JD/hik-mechanical-design.md",
+      "category": "招聘JD",
+      "title": "海康威视工艺材料结构设计实习生",
+      "publisher": "海康威视",
+      "source_url": "https://talent.hikvision.com/society/position?postId=7E2279723748A04CB7152E38C7C56D2B",
+      "published_at": "2025-02-20",
+      "job": {
+        "family": "工程制造",
+        "cities": [
+          "杭州"
+        ],
+        "type": "实习",
+        "degrees": [
+          "硕士",
+          "博士"
+        ],
+        "majors": [
+          "机械",
+          "工业设计"
+        ],
+        "days": 4,
+        "months": 4
+      },
+      "collected_on": "2026-11-29",
+      "status": "saved",
+      "kind": "source_summary",
+      "format": "md",
+      "posting_status": "availability_unverified",
+      "sha256": "2b187f80ba2c3f03c7d719433331f5d2bd30ca48141266de99a34ea368db9465",
+      "bytes": 318
+    },
+    {
+      "path": "raw/招聘JD/valeo-process.md",
+      "category": "招聘JD",
+      "title": "法雷奥工艺实习生",
+      "publisher": "法雷奥（实习僧发布页）",
+      "source_url": "https://www.shixiseng.com/intern/inn_jqmmno7s0ha8",
+      "published_at": null,
+      "kind": "employer_platform_summary",
+      "job": {
+        "family": "工程制造",
+        "cities": [
+          "深圳"
+        ],
+        "type": "实习",
+        "days": 5,
+        "months": 3,
+        "years": [
+          2027
+        ],
+        "major_note": "理工科专业",
+        "required_certificates": [
+          "大学英语四级及以上"
+        ]
+      },
+      "collected_on": "2026-11-29",
+      "status": "saved",
+      "format": "md",
+      "posting_status": "availability_unverified",
+      "sha256": "7abaca6a6f8501753a31a7b98db9920094b640f3acc649c937166c65443eccd9",
+      "bytes": 308,
+      "source_updated_at": "2026-05-18"
+    },
+    {
+      "path": "raw/校招流程/dongfang-campus.md",
+      "category": "校招流程",
+      "title": "东方有线 2026 校招流程",
+      "publisher": "东方有线",
+      "source_url": "https://campus.51job.com/dfyx/2026/qa.html",
+      "collected_on": "2026-11-29",
+      "status": "saved",
+      "kind": "source_summary",
+      "format": "md",
+      "posting_status": null,
+      "sha256": "d020a5010385b492080e2ec1c1d2f737f98f3a4f46e2b12f90c64264e557df5f",
+      "bytes": 184
+    },
+    {
+      "path": "raw/校招流程/verisilicon-campus.md",
+      "category": "校招流程",
+      "title": "芯原股份 2027 届校招流程",
+      "publisher": "芯原股份",
+      "source_url": "https://campus.51job.com/VeriSilicon2027/qa.html",
+      "collected_on": "2026-11-29",
+      "status": "saved",
+      "kind": "source_summary",
+      "format": "md",
+      "posting_status": null,
+      "sha256": "d1d079144af3cb06fe8a584cfd591643baeb39d538b604119ee5673a39a547b2",
+      "bytes": 165
+    },
+    {
+      "path": "raw/简历样例/shu-resume.md",
+      "category": "简历样例",
+      "title": "上海大学就业指导简历示例",
+      "publisher": "上海大学",
+      "source_url": "https://zbb.shu.edu.cn/InformationDetail.aspx?InfoID=751dcf30-cb57-4a78-8dcc-e440573615b7",
+      "collected_on": "2026-11-29",
+      "status": "saved",
+      "kind": "source_summary",
+      "format": "md",
+      "posting_status": null,
+      "sha256": "b80074e11e169516f8c92bf11bd46d5e9989ff37a9dabc58df8f582b55e3e610",
+      "bytes": 337
+    },
+    {
+      "path": "raw/面试经验/cauc-interview.md",
+      "category": "面试经验",
+      "title": "中国民航大学经管学院校友求职与面试经验",
+      "publisher": "中国民航大学经济与管理学院",
+      "source_url": "https://www.cauc.edu.cn/jgxy/info/1161/2285.htm",
+      "collected_on": "2026-11-29",
+      "status": "saved",
+      "kind": "source_summary",
+      "format": "md",
+      "posting_status": null,
+      "sha256": "affe1551bbc2d5fff8e89760053a96e358f8310f3a8c93882d636799320da2cf",
+      "bytes": 244
+    },
+    {
+      "path": "raw/面试经验/wbu-interview.md",
+      "category": "面试经验",
+      "title": "武汉商学院校友面试准备经验",
+      "publisher": "武汉商学院",
+      "source_url": "https://xxgc.wbu.edu.cn/2024/0408/c964a74360/page.htm",
+      "collected_on": "2026-11-29",
+      "status": "saved",
+      "kind": "source_summary",
+      "format": "md",
+      "posting_status": null,
+      "sha256": "4d2eb93568c65b433a1badf699e81a5425fcd811e2c211a99b63cebe295f7c21",
+      "bytes": 220
+    }
+  ]
+}

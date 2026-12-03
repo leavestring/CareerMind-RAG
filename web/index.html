@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CareerMind · 求职与成长助手</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">↗</span><div><strong>CareerMind</strong><small>面向所有专业大学生的求职与成长助手</small></div></div>
+    <div class="top-actions">
+      <button id="new-chat" type="button" class="quiet">新对话</button>
+      <button id="open-settings" type="button" class="model-button">模型设置</button>
+    </div>
+  </header>
+  <main class="workspace">
+    <section class="chat" aria-label="问答">
+      <div class="conversation" id="conversation">
+        <div class="welcome" id="welcome">
+          <div class="welcome-mark" aria-hidden="true">↗</div>
+          <h1>下一步，<br>想了解什么？</h1>
+          <p>了解不同行业的岗位，读懂招聘要求，准备实习、校招、简历和面试。</p>
+          <div class="suggestions" aria-label="示例问题">
+            <button type="button"><span>找实习</span>我学会计，在杭州，每周能到岗三天，运营和财务实习都能看。</button>
+            <button type="button"><span>看校招</span>校招流程通常有哪些步骤？</button>
+            <button type="button"><span>写简历</span>有可以参考的大学生求职简历样例吗？</button>
+          </div>
+        </div>
+        <div id="messages" role="log" aria-label="对话记录"></div>
+      </div>
+      <div class="composer-area">
+        <form id="composer">
+          <label class="sr-only" for="question">输入问题</label>
+          <textarea id="question" rows="2" maxlength="3000" required placeholder="输入岗位、实习、校招、简历或面试问题…"></textarea>
+          <div class="composer-footer">
+            <span id="current-model">云端 API 待配置</span>
+            <button id="send" type="submit">发送 <span aria-hidden="true">↑</span></button>
+          </div>
+        </form>
+        <div class="composer-note">Enter 发送，Shift + Enter 换行</div>
+      </div>
+    </section>
+    <aside class="inspector" aria-labelledby="evidence-heading">
+      <div class="inspector-heading">
+        <div class="inspector-actions">
+          <h2 id="evidence-heading">检索证据</h2>
+          <button id="open-import" type="button" class="model-button">导入文档</button>
+        </div>
+        <p id="index-status" role="status">正在检查知识库…</p>
+      </div>
+      <div id="evidence" aria-live="polite">
+        <p class="empty">提问后，这里会显示召回的原文及引用位置。</p>
+      </div>
+    </aside>
+  </main>
+  <dialog id="import-dialog" aria-labelledby="import-heading">
+    <form id="import-form">
+      <div class="dialog-heading">
+        <h2 id="import-heading">导入文档</h2>
+        <button id="close-import" type="button" class="quiet">关闭</button>
+      </div>
+      <label for="import-files">选择文件</label>
+      <input id="import-files" type="file" accept=".pdf,.docx,.md,.markdown,.html,.htm,.ipynb,.txt" multiple required>
+      <p class="field-note">支持 PDF、Word、Markdown、HTML、Notebook 和 TXT。每次最多 12 个文件，合计 24 MB。</p>
+      <p id="import-status" class="field-note" role="status" hidden></p>
+      <p id="import-error" class="error" role="alert" hidden></p>
+      <ul id="import-failures" class="import-failures" hidden></ul>
+      <button id="submit-import" class="primary" type="submit">导入并更新知识库</button>
+    </form>
+  </dialog>
+  <dialog id="settings" aria-labelledby="settings-heading">
+    <form id="settings-form">
+      <div class="dialog-heading">
+        <h2 id="settings-heading">模型设置</h2>
+        <button id="close-settings" type="button" class="quiet" aria-label="关闭设置">关闭</button>
+      </div>
+      <label for="provider">生成模型</label>
+      <select id="provider">
+        <option value="api">OpenAI 兼容 API</option>
+        <option value="local">本地 Qwen 2.5</option>
+      </select>
+      <div id="api-fields" hidden>
+        <label for="base-url">API 基础地址</label>
+        <input id="base-url" type="url" maxlength="2048" placeholder="https://你的服务地址/v1" autocomplete="off">
+        <label for="model">模型名称</label>
+        <input id="model" maxlength="200" placeholder="服务商提供的模型 ID" autocomplete="off">
+        <label for="api-key">API Key</label>
+        <input id="api-key" type="password" maxlength="2048" placeholder="无鉴权时可留空" autocomplete="off">
+        <p class="field-note">Key 仅保留在当前页面内存中。模型服务会收到问题和检索片段。</p>
+      </div>
+      <p id="settings-error" class="error" role="alert" hidden></p>
+      <button class="primary" type="submit">保存设置</button>
+    </form>
+  </dialog>
+</body>
+</html>
