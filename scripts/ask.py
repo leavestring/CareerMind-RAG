@@ -12,6 +12,7 @@ from answer_intents import (
     compare_roles, interview_fallback, interview_topics, is_technical_comparison, pay_evidence, role_codes, topic_quote,
 )
 from chat_model import ChatModel, local_chat_model
+from job_freshness import answer_live, label_historical_postings, live_intent
 from job_search import ADVICE, eligible_jobs, parse_job_query
 from parent_passages import expand_evidence_groups
 from recall_channels import INTERNSHIP_SEARCH
@@ -367,7 +368,7 @@ def print_answer(result):
     if result["insufficient_evidence"]:
         print(INSUFFICIENT)
         return
-    for paragraph in result["answer"]:
+    for paragraph in [*result["answer"], *result.get("availability_notices", [])]:
         citations = " ".join(f"[{source}]" for source in paragraph["sources"])
         print(f"{paragraph['text']} {citations}\n")
     if result.get("missing_topics"):
@@ -384,7 +385,7 @@ def print_answer(result):
         if source.get("collected_on"):
             location += f"（采集于 {source['collected_on']}）"
         print(f"[{source['id']}] {source['title']}{location}")
-        print(f"  {source['url'] or source['path']}")
+        print(f"  {source.get('url') or source.get('path') or '链接未核实'}")
 
 
 def main():
@@ -412,19 +413,22 @@ def main():
     question = args.question.strip()
     if not question or not 1 <= args.top_k <= args.candidates or min(args.threads, args.max_tokens, args.timeout) < 1:
         parser.error("请输入问题，且参数需满足 1 <= top-k <= candidates，线程数、输出长度和超时为正数")
-    if args.provider == "api" and not (args.base_url and args.model):
+    if args.provider == "api" and not (args.base_url and args.model) and not live_intent(question):
         parser.error("API 模式需要配置 CAREERMIND_API_BASE_URL 和 CAREERMIND_API_MODEL，或指定 --base-url 和 --model")
 
     data_dir, model_dir = args.data_dir.resolve(), args.model_dir.resolve()
     try:
-        groups = select_evidence(question, data_dir, model_dir, args.threads, args.top_k,
-                                 args.candidates, args.category, args.no_rerank)
-        def backend():
-            if args.provider == "local":
-                return local_chat_model(model_dir, args.threads, args.timeout)
-            return nullcontext(ChatModel(args.base_url, args.model, os.getenv("CAREERMIND_API_KEY"), args.timeout))
+        result = answer_live(question, data_dir)
+        if result is None:
+            groups = select_evidence(question, data_dir, model_dir, args.threads, args.top_k,
+                                     args.candidates, args.category, args.no_rerank)
 
-        result = answer_question(question, groups, backend, args.max_tokens)
+            def backend():
+                if args.provider == "local":
+                    return local_chat_model(model_dir, args.threads, args.timeout)
+                return nullcontext(ChatModel(args.base_url, args.model, os.getenv("CAREERMIND_API_KEY"), args.timeout))
+
+            result = label_historical_postings(answer_question(question, groups, backend, args.max_tokens), data_dir)
         if args.json:
             print(json.dumps(result, ensure_ascii=False, indent=2))
         else:

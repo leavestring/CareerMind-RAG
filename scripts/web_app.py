@@ -9,6 +9,7 @@ from ask import (
     DEFAULT_CANDIDATES, DEFAULT_TOP_K, ROOT, answer_question, answer_result, select_evidence,
 )
 from chat_model import ChatModel, local_chat_model
+from job_freshness import answer_live, label_historical_postings
 from job_search import parse_job_query
 from answer_intents import role_codes
 from import_documents import MAX_REQUEST_BYTES, ImportErrorDetail, decode_uploads, import_documents
@@ -66,6 +67,9 @@ def ask_index(payload):
             "sources": [],
         }], "greeting")
         return {**result, "evidence": []}
+    live = answer_live(question, DATA)
+    if live is not None:
+        return live
     config = payload.get("config")
     backend = model_backend(config)
     with RETRIEVAL_LOCK:
@@ -95,6 +99,7 @@ def ask_index(payload):
         {key: value for key, value in item.items() if key != "path"}
         for _, group in groups for item in group
     ]
+    label_historical_postings(result, DATA)
     for source in result["sources"]:
         source.pop("path", None)
     return result

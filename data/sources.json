@@ -1,6 +1,6 @@
 {
   "collected_on": "2026-11-28",
-  "scope": "Public demo: 15 short, source-attributed career summaries for a local RAG index.",
+  "scope": "Public demo: short, source-attributed career summaries for a local RAG index. Posting availability is tracked separately from summary collection.",
   "entries": [
     {
       "path": "raw/招聘JD/hik-business-operations.md",
@@ -367,6 +367,97 @@
       "posting_status": null,
       "sha256": "4d2eb93568c65b433a1badf699e81a5425fcd811e2c211a99b63cebe295f7c21",
       "bytes": 220
+    },
+    {
+      "path": "raw/招聘JD/apple-agent-engineering.md",
+      "category": "招聘JD",
+      "title": "Apple 全栈与 AI Agent 软件工程实习生",
+      "publisher": "Apple",
+      "source_url": "https://jobs.apple.com/en-us/details/200690042-3715/software-engineer-intern-full-stack-ai-agents-shanghai",
+      "published_at": "2026-11-04",
+      "posting_id": "200690042-3715",
+      "job": {
+        "family": "AI 技术",
+        "cities": [
+          "上海"
+        ],
+        "type": "实习",
+        "degrees": [
+          "本科",
+          "硕士"
+        ],
+        "months": 6
+      },
+      "collected_on": "2026-12-03",
+      "status": "saved",
+      "kind": "source_summary",
+      "format": "md",
+      "posting_status": "availability_unverified",
+      "application_deadline": null,
+      "last_verified_at": null,
+      "sha256": "d2c454b9290fff6bd8c2badf8ff098524a024cd4911182a82007c906e962b695",
+      "bytes": 480
+    },
+    {
+      "path": "raw/招聘JD/apple-ai-integration.md",
+      "category": "招聘JD",
+      "title": "Apple 全栈与 AI 集成软件工程实习生",
+      "publisher": "Apple",
+      "source_url": "https://jobs.apple.com/en-us/details/200695373-3715/software-engineering-intern-full-stack-ai-integration-shanghai?team=STDNT",
+      "published_at": "2026-11-18",
+      "posting_id": "200695373-3715",
+      "job": {
+        "family": "AI 技术",
+        "cities": [
+          "上海"
+        ],
+        "type": "实习",
+        "degrees": [
+          "硕士"
+        ],
+        "months": 6,
+        "weekly_hours": 40
+      },
+      "collected_on": "2026-12-03",
+      "status": "saved",
+      "kind": "source_summary",
+      "format": "md",
+      "posting_status": "availability_unverified",
+      "application_deadline": null,
+      "last_verified_at": null,
+      "sha256": "91d286abbb2373a623ddc0cc65f8d003a8f4cb7eea18bd83d7c46e8c1c8cb3b2",
+      "bytes": 525
+    },
+    {
+      "path": "raw/招聘JD/hik-nlp-intern.md",
+      "category": "招聘JD",
+      "title": "海康威视数字化部 NLP 算法实习生",
+      "publisher": "海康威视",
+      "source_url": "https://talent.hikvision.com/society/position?postId=4D9E4374D2071F10119B4512F084E226",
+      "published_at": "2026-05-27",
+      "posting_id": "4D9E4374D2071F10119B4512F084E226",
+      "job": {
+        "family": "AI 技术",
+        "cities": [
+          "杭州"
+        ],
+        "type": "实习",
+        "degrees": [
+          "硕士",
+          "博士"
+        ],
+        "days": 4,
+        "months": 3
+      },
+      "collected_on": "2026-12-03",
+      "status": "saved",
+      "kind": "source_summary",
+      "format": "md",
+      "posting_status": "availability_unverified",
+      "application_deadline": null,
+      "last_verified_at": null,
+      "sha256": "af245fd7e64595861467c0d162c28e1d37486d8028c4fd3c525645af3699fe2a",
+      "bytes": 461
     }
   ]
 }

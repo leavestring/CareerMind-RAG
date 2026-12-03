@@ -9,6 +9,14 @@ CareerMind is a retrieval-augmented career assistant for university students. It
 - [CareerMind Job RAG on Hugging Face](https://huggingface.co/datasets/leavestring/careermind-job-rag-synthetic): 8 synthetic documents and 12 Chinese evaluation cases with evidence labels and a bilingual dataset card. This is a starter set, separate from the historical benchmarks below.
 - [When Retrieval Gets It Right but the Answer Is Wrong](https://huggingface.co/datasets/leavestring/careermind-job-rag-synthetic/blob/main/careermind-rag-case-study.md): a technical write-up in Chinese with an English abstract, comparing naive RAG, BGE reranking, and the full CareerMind workflow.
 
+## Recruiting data freshness
+
+ChatGPT Dot is scheduled to maintain this repository's recruiting data weekly on a cloud computer. Each pass checks official employer pages and looks for relevant new roles. New or changed records go through source logging, summary cleaning, chunking, E5 embedding and a Qdrant rebuild, followed by regression checks before a GitHub update. The generated index and model weights are not committed.
+
+For explicit availability questions, the CLI and Web UI bypass text generation. Current-role searches distinguish suitable postings verified open within seven days from clearly labeled, unverified leads. Expired and closed postings are excluded from both. Cited job snapshots also carry a notice when their availability is unverified or closed. A named posting can be checked on demand when its exact saved Apple job link is supported; blocked, unsupported or ambiguous checks are shown as unverified. An on-demand check does not rewrite the shared corpus; the weekly job handles updates.
+
+A dated posting snapshot is useful for interview prep but does not prove the role is accepting applications. A role is not treated as currently open without recent, explicit confirmation from its employer; an unreachable or ambiguous page is **unverified**, not evidence of closure. Confirmed expired postings with no remaining reference or regression value may be removed from the active corpus. Keep useful historical snapshots and the fixed benchmark cases separate from current availability.
+
 ## How it works
 
 1. **Load and clean.** Import files through the Web UI or put them in [`data/raw/`](data/raw/). The [document loader](scripts/load_documents.py) parses PDF, DOCX, Markdown, HTML, Jupyter notebooks, and TXT. It cleans the text, preserves source and page or cell information where available, and writes `documents.jsonl`. Scan-only PDFs require OCR before import.
@@ -34,8 +42,8 @@ py -3.13 -m venv .venv
 
 Open [CareerMind at localhost](http://127.0.0.1:8765). Try **“我学会计，在杭州，每周能到岗三天，运营和财务实习都能看。”**
 
-- The public demo includes 15 short, source-attributed summaries. Job entries are historical snapshots, so verify availability with the employer before applying.
-- Local generation on Windows x64 downloads a Qwen model of about 1.1 GB and the llama.cpp runtime.
+- The public demo includes 18 short, source-attributed summaries. Verify availability with the employer before applying.
+- Local generation on Windows x64 and Linux x86_64 downloads a Qwen model of about 1.1 GB and a checksum-verified llama.cpp runtime.
 - API mode sends the question and selected evidence to the configured provider. Use the local model if the evidence needs to stay on your computer.
 - Import your own documents through the local UI, or place them under `data/raw/` and repeat the indexing steps.
 

@@ -10,7 +10,7 @@ const evidence = byId("evidence");
 const conversation = byId("conversation");
 const modes = {generated: "模型生成", extractive: "原文摘录", templated: "模板出题",
   mixed: "模型与模板出题", insufficient: "证据不足", greeting: "问候", general: "通用回答",
-  job_matches: "岗位快照"};
+  job_matches: "岗位快照", job_availability: "岗位可投状态"};
 let config = {provider: "api"};
 let pending = false;
 
@@ -79,7 +79,8 @@ function sourceLocation(source) {
     : source.cell != null ? `单元格 ${source.cell}` : "";
   const date = source.collected_on ? `采集于 ${source.collected_on}` : "";
   const summary = source.source_kind?.endsWith("summary") ? "来源整理摘要" : "";
-  return [source.category, location, date, summary, source.match_status].filter(Boolean).join(" · ");
+  const checked = source.last_verified_at ? `核验于 ${source.last_verified_at}` : "";
+  return [source.category, location, date, checked, summary, source.match_status].filter(Boolean).join(" · ");
 }
 
 function showEvidence(result, focusId) {
@@ -93,7 +94,8 @@ function showEvidence(result, focusId) {
     return;
   }
   const cited = new Set(result.sources.map((source) => source.id));
-  evidence.append(element("p", "evidence-summary", `召回 ${result.evidence_count} 段 · 引用 ${cited.size} 段`));
+  evidence.append(element("p", "evidence-summary", result.answer_mode === "job_availability"
+    ? `岗位来源 ${result.evidence_count} 条` : `召回 ${result.evidence_count} 段 · 引用 ${cited.size} 段`));
   if (result.answer_mode === "general") {
     evidence.append(element("p", "empty", "召回的资料未能支持回答，本轮由模型直接作答。"));
   }
@@ -129,7 +131,7 @@ function renderAnswer(container, result) {
   if (result.insufficient_evidence) {
     container.append(element("p", "", "当前知识库召回的资料不足以回答这个问题。"));
   }
-  for (const paragraph of result.answer) {
+  for (const paragraph of [...result.answer, ...(result.availability_notices ?? [])]) {
     const body = element("p", "", paragraph.text);
     for (const sourceId of paragraph.sources) {
       const button = element("button", "citation", sourceId);
@@ -147,7 +149,8 @@ function renderAnswer(container, result) {
     container.append(element("p", "answer-meta", `没有找到满足筛选条件的岗位方向：${result.missing_job_families.join("、")}`));
   }
   if (result.answer_mode !== "greeting") {
-    const view = element("button", "quiet view-evidence", "查看本轮检索");
+    const view = element("button", "quiet view-evidence", result.answer_mode === "job_availability"
+      ? "查看岗位来源" : "查看本轮检索");
     view.type = "button";
     view.addEventListener("click", () => showEvidence(result, result.evidence[0]?.id));
     container.append(view);
@@ -158,10 +161,6 @@ async function submitQuestion(event) {
   event.preventDefault();
   const text = question.value.trim();
   if (!text || pending) return;
-  if (config.provider === "api" && !config.base_url) {
-    openSettings();
-    return;
-  }
   pending = true;
   byId("send").disabled = byId("new-chat").disabled = true;
   byId("welcome").hidden = true;
@@ -177,7 +176,13 @@ async function submitQuestion(event) {
       body: JSON.stringify({question: text, config}),
     });
     const result = await response.json();
-    if (!response.ok) throw new Error(result.error ?? "问答失败，请重试。");
+    if (!response.ok) {
+      if (config.provider === "api" && !config.base_url && result.error === "请填写 API 地址和模型名称。") {
+        question.value = text;
+        openSettings();
+      }
+      throw new Error(result.error ?? "问答失败，请重试。");
+    }
     renderAnswer(reply, result);
     showEvidence(result);
   } catch (error) {

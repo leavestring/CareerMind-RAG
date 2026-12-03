@@ -1,11 +1,13 @@
 import json
 import math
 import os
+import platform
 import secrets
 import shutil
 import socket
 import subprocess
 import sys
+import tarfile
 import time
 from contextlib import contextmanager
 from pathlib import Path
@@ -25,6 +27,8 @@ LOCAL_SHA256 = "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e
 RUNTIME_TAG = "b11404"
 RUNTIME_FILE = f"llama-{RUNTIME_TAG}-bin-win-cpu-x64.zip"
 RUNTIME_SHA256 = "c583d6a9a34d21c9b9d5c4e30a36ebc390c72befb537ec6acc89caa2fd9d86bf"
+LINUX_RUNTIME_FILE = f"llama-{RUNTIME_TAG}-bin-ubuntu-x64.tar.gz"
+LINUX_RUNTIME_SHA256 = "294449da9072773d7e64e4d6ba22110cd52b0e1de17fbb0e60733c04c11dacdc"
 LOOPBACK = {"localhost", "127.0.0.1", "::1"}
 
 
@@ -102,11 +106,38 @@ def read_streamed_json(response):
     return "".join(pieces)
 
 
+def linux_runtime(model_dir):
+    cache = model_dir / "llama.cpp" / RUNTIME_TAG
+    folder = f"llama-{RUNTIME_TAG}"
+    executable = cache / folder / "llama-server"
+    if executable.is_file():
+        return executable
+    url = f"https://github.com/ggml-org/llama.cpp/releases/download/{RUNTIME_TAG}/{LINUX_RUNTIME_FILE}"
+    archive = download_verified_file(cache / LINUX_RUNTIME_FILE, url, LINUX_RUNTIME_SHA256)
+    with TemporaryDirectory(dir=cache) as temporary:
+        staging = Path(temporary)
+        with tarfile.open(archive, "r:gz") as bundle:
+            bundle.extractall(staging, filter="data")
+        staged_runtime = staging / folder
+        candidate = staged_runtime / "llama-server"
+        if not candidate.is_file() or not os.access(candidate, os.X_OK):
+            raise RuntimeError("llama.cpp Linux 发布包缺少可执行的 llama-server")
+        try:
+            staged_runtime.rename(cache / folder)
+        except OSError:
+            if not executable.is_file():
+                raise
+    return executable
+
+
 def ensure_local_assets(model_dir):
-    executable = model_dir / "llama.cpp" / RUNTIME_TAG / "llama-server.exe"
-    if not executable.is_file():
-        if os.name != "nt":
-            raise RuntimeError("自动安装的 llama.cpp 适用于 Windows x64，其他系统可使用 --provider api")
+    if sys.platform.startswith("linux") and platform.machine().casefold() in {"x86_64", "amd64"}:
+        executable = linux_runtime(model_dir)
+    elif os.name == "nt":
+        executable = model_dir / "llama.cpp" / RUNTIME_TAG / "llama-server.exe"
+    else:
+        raise RuntimeError("本地自动安装支持 Windows x64 和 Linux x86_64，其他系统可使用 --provider api")
+    if os.name == "nt" and not executable.is_file():
         print("正在下载 Windows CPU 版 llama.cpp 到项目模型目录……", file=sys.stderr, flush=True)
         url = f"https://github.com/ggml-org/llama.cpp/releases/download/{RUNTIME_TAG}/{RUNTIME_FILE}"
         archive = download_verified_file(executable.parent / RUNTIME_FILE, url, RUNTIME_SHA256)
