@@ -4,6 +4,11 @@
 
 CareerMind is a retrieval-augmented career assistant for university students. It helps students compare internships and graduate roles, check eligibility and availability requirements, and prepare for interviews and applications. Answers cite the recruiting snapshots or preparation material they use.
 
+## Dataset and technical write-up
+
+- [CareerMind Job RAG on Hugging Face](https://huggingface.co/datasets/leavestring/careermind-job-rag-synthetic): 8 synthetic documents and 12 Chinese evaluation cases with evidence labels and a bilingual dataset card. This is a starter set, separate from the historical benchmarks below.
+- [When Retrieval Gets It Right but the Answer Is Wrong](https://huggingface.co/datasets/leavestring/careermind-job-rag-synthetic/blob/main/careermind-rag-case-study.md): a technical write-up in Chinese with an English abstract, comparing naive RAG, BGE reranking, and the full CareerMind workflow.
+
 ## How it works
 
 1. **Load and clean.** Import files through the Web UI or put them in [`data/raw/`](data/raw/). The [document loader](scripts/load_documents.py) parses PDF, DOCX, Markdown, HTML, Jupyter notebooks, and TXT. It cleans the text, preserves source and page or cell information where available, and writes `documents.jsonl`. Scan-only PDFs require OCR before import.
