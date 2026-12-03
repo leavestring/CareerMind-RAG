@@ -4,6 +4,11 @@
 
 CareerMind 是面向大学生的检索增强求职助手，支持对比实习与校招岗位、核对学历和到岗等条件、准备简历和面试。回答可以追溯到所用的招聘快照或求职资料。
 
+## 数据集与技术文章
+
+- [Hugging Face · CareerMind 求职 RAG 评测样例](https://huggingface.co/datasets/leavestring/careermind-job-rag-synthetic)：包含 8 篇合成资料、12 道带证据标注的中文评测题和双语数据集卡。这批样例不是下文历史实验的原始题集。
+- [《检索到了，为什么还是答错？》](https://huggingface.co/datasets/leavestring/careermind-job-rag-synthetic/blob/main/careermind-rag-case-study.md)：中文正文附英文摘要，对比朴素 RAG、仅加 BGE 重排和完整业务流程。
+
 ## 工作原理
 
 1. **文档加载与清洗。** 可在网页导入文件，也可将文件放进 [`data/raw/`](data/raw/)。[文档加载器](scripts/load_documents.py) 支持 PDF、DOCX、Markdown、HTML、Jupyter Notebook 和 TXT，清洗正文，保留可用的来源、页码或单元格位置，再写入 `documents.jsonl`。扫描件需要先做 OCR。
