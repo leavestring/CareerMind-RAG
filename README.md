@@ -6,12 +6,13 @@ CareerMind is a retrieval-augmented career assistant for university students. It
 
 ## How it works
 
-1. **Index.** Parse and clean source files, split text at paragraph and sentence boundaries with bounded overlap, then store multilingual E5 embeddings and source metadata in local Qdrant.
-2. **Plan the query.** Route by intent, split multi-role or multi-topic questions, extract job constraints, and apply rule-based query expansion when a rule matches. For structured job searches, exclude explicitly incompatible roles and flag missing conditions for verification.
-3. **Retrieve and rank.** Run BM25 and dense retrieval over the original query, with a third dense channel when expansion applies. Merge candidates with reciprocal rank fusion (RRF), then rerank with BGE. The default final score combines normalized BGE and RRF scores at 55% and 45%.
-4. **Assemble evidence and answer.** Expand selected child passages into a bounded parent context for supported scenarios. Generate or extract a cited answer and validate the cited passages and stated durations.
+1. **Load and clean.** Import files through the Web UI or put them in [`data/raw/`](data/raw/). The [document loader](scripts/load_documents.py) parses PDF, DOCX, Markdown, HTML, Jupyter notebooks, and TXT. It cleans the text, preserves source and page or cell information where available, and writes `documents.jsonl`. Scan-only PDFs require OCR before import.
+2. **Chunk and index.** Split along paragraph and sentence boundaries with bounded overlap, then write `chunks.jsonl`. [Multilingual E5 Small](https://huggingface.co/intfloat/multilingual-e5-small) embeds passages and queries as 384-dimensional vectors. Local Qdrant stores the passage vectors and source metadata.
+3. **Plan and retrieve.** Route the question, split multi-role or multi-topic queries, and apply job eligibility filters where appropriate. Retrieve with BM25 and the original query vector, adding an expanded-query vector channel when a rule matches. Merge the candidate lists with RRF.
+4. **Rerank.** [BGE Reranker Base](https://huggingface.co/Xenova/bge-reranker-base) scores each query–passage pair. The final ranking combines normalized BGE and RRF scores at 55% and 45%.
+5. **Answer with citations.** Add parent context to selected passages when useful, then build a cited answer from the evidence. Generation can use [local Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF) or an OpenAI-compatible endpoint.
 
-The project includes a Chinese-language browser UI, a CLI, batch document import, and evaluation scripts. Generation can use local Qwen on Windows x64 or an OpenAI-compatible endpoint.
+E5 and BGE run locally on CPU via ONNX Runtime. The repository includes the model integration code. The pinned weights are downloaded on first use and cached in `models/`.
 
 ## Quick start
 
@@ -29,7 +30,7 @@ py -3.13 -m venv .venv
 Open [CareerMind at localhost](http://127.0.0.1:8765). Try **“我学会计，在杭州，每周能到岗三天，运营和财务实习都能看。”**
 
 - The public demo includes 15 short, source-attributed summaries. Job entries are historical snapshots, so verify availability with the employer before applying.
-- The first indexing or ranking run fetches the pinned model assets. Local generation downloads a Qwen model of about 1.1 GB and a llama.cpp runtime when first needed.
+- Local generation on Windows x64 downloads a Qwen model of about 1.1 GB and the llama.cpp runtime.
 - API mode sends the question and selected evidence to the configured provider. Use the local model if the evidence needs to stay on your computer.
 - Import your own documents through the local UI, or place them under `data/raw/` and repeat the indexing steps.
 
