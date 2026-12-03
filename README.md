@@ -71,3 +71,8 @@ The QA test checks required facts, citations, eligibility status, and the handli
 | Selective parent-context expansion | 16 QA cases | Both modes passed **16/16**. Expansion triggered for **1/16** cases, and total selected evidence grew from **10,144 to 14,385 characters**. |
 
 [Benchmark data](benchmarks/historical-results.json) · [Naive QA baseline](scripts/evaluate_naive_baseline.py) · [Query ablation](scripts/evaluate_query_optimization.py)
+
+## License
+
+CareerMind-RAG's original source code is licensed under the [MIT License](LICENSE).
+Third-party model weights and source materials follow their respective terms. Demo data sources are listed in [the source manifest](data/sources.json).

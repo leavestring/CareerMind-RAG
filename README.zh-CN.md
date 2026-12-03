@@ -71,3 +71,8 @@ py -3.13 -m venv .venv
 | 局部父上下文扩展 | 16 道问答题 | 两组均 **16/16**，有 **1/16** 道题触发扩展，总入选证据 **10,144 → 14,385 字符**。 |
 
 [历史评测数据](benchmarks/historical-results.json) · [朴素基线对照脚本](scripts/evaluate_naive_baseline.py) · [Query 消融脚本](scripts/evaluate_query_optimization.py)
+
+## 许可证
+
+CareerMind-RAG 的原创代码采用 [MIT 许可证](LICENSE)。
+第三方模型权重和原始资料遵循各自的条款，示例语料的出处见[来源清单](data/sources.json)。
