@@ -140,7 +140,7 @@
       "title": "海康微影核算会计（应届生通道）",
       "publisher": "海康微影",
       "source_url": "https://talent.hikvision.com/home/socity/position?postId=E2495F12E4AC244B0D20E63D30424A07",
-      "published_at": null,
+      "published_at": "2026-08-06",
       "job": {
         "family": "财务",
         "cities": [
@@ -296,7 +296,9 @@
       "posting_status": "availability_unverified",
       "sha256": "7abaca6a6f8501753a31a7b98db9920094b640f3acc649c937166c65443eccd9",
       "bytes": 308,
-      "source_updated_at": "2026-05-18"
+      "source_updated_at": "2026-05-18",
+      "application_deadline": "2027-04-09",
+      "posting_id": "inn_jqmmno7s0ha8"
     },
     {
       "path": "raw/校招流程/dongfang-campus.md",
@@ -433,7 +435,7 @@
       "category": "招聘JD",
       "title": "海康威视数字化部 NLP 算法实习生",
       "publisher": "海康威视",
-      "source_url": "https://talent.hikvision.com/society/position?postId=4D9E4374D2071F10119B4512F084E226",
+      "source_url": "https://talent.hikvision.com/home/socity/position?postId=4D9E4374D2071F10119B4512F084E226",
       "published_at": "2026-05-27",
       "posting_id": "4D9E4374D2071F10119B4512F084E226",
       "job": {
@@ -456,8 +458,68 @@
       "posting_status": "availability_unverified",
       "application_deadline": null,
       "last_verified_at": null,
-      "sha256": "af245fd7e64595861467c0d162c28e1d37486d8028c4fd3c525645af3699fe2a",
-      "bytes": 461
+      "sha256": "fb17d9fd80de6acf4168fa10f6c7ef443e3b0d5899ee12964ad5a8364ea508bd",
+      "bytes": 465
+    },
+    {
+      "path": "raw/招聘JD/hik-agent-algorithm-intern.md",
+      "category": "招聘JD",
+      "title": "海康威视软件产品 AI 算法实习生（智能体方向）",
+      "publisher": "海康威视",
+      "source_url": "https://talent.hikvision.com/home/socity/position?postId=E13167B51372DC9CDD3A63AF6475311E",
+      "published_at": "2026-12-01",
+      "posting_id": "E13167B51372DC9CDD3A63AF6475311E",
+      "job": {
+        "family": "AI 技术",
+        "type": "实习",
+        "cities": [
+          "杭州"
+        ],
+        "degrees": [
+          "硕士",
+          "博士"
+        ]
+      },
+      "collected_on": "2026-12-07",
+      "status": "saved",
+      "kind": "source_summary",
+      "format": "md",
+      "posting_status": "availability_unverified",
+      "application_deadline": null,
+      "last_verified_at": null,
+      "sha256": "9887f706181939cec0a78060a7da2d406e23fef91f601fa0d1cf8906dac7c14c",
+      "bytes": 497
+    },
+    {
+      "path": "raw/招聘JD/apple-hardware-ai-automation.md",
+      "category": "招聘JD",
+      "title": "Apple 硬件安全 AI/ML 与自动化工程实习生",
+      "publisher": "Apple",
+      "source_url": "https://jobs.apple.com/en-us/details/200688974-3715/engineering-intern-ai-ml-automation-for-hardware-shanghai",
+      "published_at": "2026-10-27",
+      "posting_id": "200688974-3715",
+      "job": {
+        "family": "AI 技术",
+        "type": "实习",
+        "cities": [
+          "上海"
+        ],
+        "degrees": [
+          "硕士",
+          "博士"
+        ],
+        "months": 6,
+        "weekly_hours": 40
+      },
+      "collected_on": "2026-12-07",
+      "status": "saved",
+      "kind": "source_summary",
+      "format": "md",
+      "posting_status": "availability_unverified",
+      "application_deadline": null,
+      "last_verified_at": null,
+      "sha256": "0bf5a003536d6b8f3464c98d536205089a435b69c7570efd7a2ae2983016506d",
+      "bytes": 478
     }
   ]
 }
