@@ -520,6 +520,36 @@
       "last_verified_at": null,
       "sha256": "0bf5a003536d6b8f3464c98d536205089a435b69c7570efd7a2ae2983016506d",
       "bytes": 478
+    },
+    {
+      "path": "raw/招聘JD/baidu-agent-evaluation-intern.md",
+      "category": "招聘JD",
+      "title": "百度 Agent 工程师实习生（实验评估方向，J107185）",
+      "publisher": "百度",
+      "source_url": "https://talent.baidu.com/jobs/detail/INTERN/48d0f3a9-e643-41c6-849f-1d2a4fcd5772",
+      "published_at": "2026-11-08",
+      "posting_id": "J107185",
+      "job": {
+        "family": "AI 技术",
+        "cities": [
+          "北京"
+        ],
+        "type": "实习",
+        "degrees": [
+          "本科",
+          "硕士",
+          "博士"
+        ]
+      },
+      "collected_on": "2026-12-08",
+      "status": "saved",
+      "kind": "source_summary",
+      "format": "md",
+      "posting_status": "availability_unverified",
+      "application_deadline": null,
+      "last_verified_at": null,
+      "sha256": "167d59d5f7d2625498d10ca0a21a86e58b3fc53f0cb9c9ff5624ab307a31980b",
+      "bytes": 545
     }
   ]
 }
