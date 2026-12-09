@@ -550,6 +550,36 @@
       "last_verified_at": null,
       "sha256": "167d59d5f7d2625498d10ca0a21a86e58b3fc53f0cb9c9ff5624ab307a31980b",
       "bytes": 545
+    },
+    {
+      "path": "raw/招聘JD/baidu-llm-application-intern.md",
+      "category": "招聘JD",
+      "title": "百度大模型应用方向实习生（J105638）",
+      "publisher": "百度",
+      "source_url": "https://talent.baidu.com/jobs/detail/INTERN/c7c0e663-c7fb-473d-82fa-57a9717d91b2",
+      "published_at": "2026-09-09",
+      "posting_id": "J105638",
+      "job": {
+        "family": "AI 技术",
+        "cities": [
+          "上海"
+        ],
+        "type": "实习",
+        "degrees": [
+          "本科",
+          "硕士",
+          "博士"
+        ]
+      },
+      "collected_on": "2026-12-09",
+      "status": "saved",
+      "kind": "source_summary",
+      "format": "md",
+      "posting_status": "availability_unverified",
+      "application_deadline": null,
+      "last_verified_at": null,
+      "sha256": "6c1dc6a9892b9be6f592fefb347ca5e464ff40dc2d0b11291d76f5c6c3eeffdb",
+      "bytes": 619
     }
   ]
 }
