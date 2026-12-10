@@ -580,6 +580,36 @@
       "last_verified_at": null,
       "sha256": "6c1dc6a9892b9be6f592fefb347ca5e464ff40dc2d0b11291d76f5c6c3eeffdb",
       "bytes": 619
+    },
+    {
+      "path": "raw/招聘JD/digitforce-agent-rag-intern.md",
+      "category": "招聘JD",
+      "title": "数势科技算法实习生（Agent / RAG）",
+      "publisher": "数势科技",
+      "source_url": "https://www.digitforce.com/jobinfo/12",
+      "published_at": null,
+      "job": {
+        "family": "AI 技术",
+        "cities": [
+          "北京"
+        ],
+        "type": "实习",
+        "degrees": [
+          "本科",
+          "硕士",
+          "博士"
+        ],
+        "months": 3
+      },
+      "collected_on": "2026-12-10",
+      "status": "saved",
+      "kind": "source_summary",
+      "format": "md",
+      "posting_status": "availability_unverified",
+      "application_deadline": null,
+      "last_verified_at": null,
+      "sha256": "162096a66514d368f8900bf65743c50c42d19cf25f479affdcee0facc721648f",
+      "bytes": 488
     }
   ]
 }
